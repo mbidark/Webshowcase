@@ -1,4 +1,4 @@
-# Webshowcase v1.0.0
+# Webshowcase v1.0.1
 
 Project cards are loaded from `projects.json`; update each project's `url`, `name`,
 `description`, `thumbnail`, and `rank` there. Rank definitions and their feature
