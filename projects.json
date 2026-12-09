@@ -24,6 +24,7 @@
         "সম্পূর্ণ ওয়েবসাইট কাস্টমাইজ"
       ]
     }
+
   },
   "projects": [
     {
@@ -45,6 +46,13 @@
       "name": "নির্ভর",
       "description": "একটি বিজনেস কনসালটেন্সি ও ডিজিটাল সলিউশন প্রতিষ্ঠানের পরিচিতিমূলক ওয়েবসাইট।",
       "thumbnail": "https://i.postimg.cc/PJp7FQLB/nirvor.png",
+      "rank": "pro"
+    },
+    {
+      "url": "https://demoweb-4.onrender.com",
+      "name": "মেধা",
+      "description": "শিক্ষা প্রতিষ্ঠানের জন্য ওয়েবসাইট ডেমো।",
+      "thumbnail": "https://i.postimg.cc/2SdrjrHp/Medha.jpg",
       "rank": "pro"
     }
   ]

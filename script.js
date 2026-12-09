@@ -80,6 +80,7 @@
 
         const details = document.createElement('div');
         details.className = 'proj__rank-details';
+        details.hidden = true;
         const detailsTitle = document.createElement('h4');
         detailsTitle.textContent = `${rank.label} প্যাকেজে যা থাকছে`;
         const featureList = document.createElement('ul');
@@ -96,7 +97,7 @@
         demoLink.target = '_blank';
         demoLink.rel = 'noopener noreferrer';
         demoLink.hidden = true;
-        demoLink.innerHTML = 'ওয়েবসাইটের ডেমো দেখুন <span class="circ"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>';
+        demoLink.innerHTML = 'ডেমো ওয়েবসাইট ঘুরে দেখুন <span class="circ"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>';
 
         body.append(top, title, description, details, demoLink);
         card.append(chrome, imageFrame, body);
@@ -104,6 +105,7 @@
         const selectCard = () => {
           const isSelected = card.classList.toggle('is-selected');
           card.setAttribute('aria-expanded', String(isSelected));
+          details.hidden = !isSelected;
           demoLink.hidden = !isSelected;
         };
         card.addEventListener('click', (event) => {
