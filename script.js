@@ -21,6 +21,20 @@
       }, { passive: true });
       scrollTick();
 
+      /* ===== GLASS POINTER GLOW ===== */
+      document.addEventListener('pointermove', (event) => {
+        document.querySelectorAll('.proj, .rank-card').forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          if (
+            event.clientX >= rect.left && event.clientX <= rect.right &&
+            event.clientY >= rect.top && event.clientY <= rect.bottom
+          ) {
+            card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+          }
+        });
+      }, { passive: true });
+
       /* ===== REVEAL ON SCROLL ===== */
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -35,15 +49,63 @@
       /* ===== PROJECTS FROM JSON ===== */
       const projectsList = document.getElementById('projectsList');
       const projectsStatus = document.getElementById('projectsStatus');
+      const rankCards = document.getElementById('rankCards');
+
+      function createRankCard(rankKey, rank, index) {
+        const card = document.createElement('article');
+        card.className = `rank-card rank-card--${rankKey} reveal`;
+        card.dataset.dir = 'scale';
+        card.style.transitionDelay = `${index * 0.08}s`;
+
+        const head = document.createElement('div');
+        head.className = 'rank-card__head';
+        const label = document.createElement('span');
+        label.className = 'rank-card__label';
+        label.textContent = rank.label;
+        const orb = document.createElement('span');
+        orb.className = 'rank-card__orb';
+        orb.innerHTML = '<i class="fa-solid fa-crown"></i>';
+        head.append(label, orb);
+
+        const price = document.createElement('div');
+        price.className = 'rank-card__price';
+        price.textContent = rank.price;
+        const priceNote = document.createElement('span');
+        priceNote.className = 'rank-card__price-note';
+        priceNote.textContent = 'থেকে শুরু';
+
+        const bestFor = document.createElement('p');
+        bestFor.className = 'rank-card__best-for';
+        bestFor.textContent = rank.bestFor;
+
+        const list = document.createElement('ul');
+        list.className = 'rank-card__features';
+        rank.features.forEach((feature) => {
+          const item = document.createElement('li');
+          item.innerHTML = `<i class="fa-solid fa-check"></i><span>${feature}</span>`;
+          list.append(item);
+        });
+
+        const link = document.createElement('a');
+        link.className = 'rank-card__link';
+        link.href = `https://wa.me/8801317460865?text=${encodeURIComponent(`আসসালামু আলাইকুম, ${rank.label} প্যাকেজ নিয়ে জানতে চাই।`)}`;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.innerHTML = 'কথা বলুন <i class="fa-solid fa-arrow-right"></i>';
+
+        price.append(priceNote);
+        card.append(head, price, bestFor, list, link);
+        io.observe(card);
+        return card;
+      }
 
       function createProjectCard(project, rank, index) {
         const card = document.createElement('article');
         card.className = 'proj reveal';
         card.dataset.dir = index % 2 === 0 ? 'left' : 'right';
         card.tabIndex = 0;
-        card.setAttribute('role', 'group');
-        card.setAttribute('aria-label', `${project.name} — ${rank.label}; বিস্তারিত দেখতে কার্ডে ক্লিক করুন`);
-        card.setAttribute('aria-expanded', 'false');
+        card.setAttribute('role', 'link');
+        card.setAttribute('aria-label', `${project.name} ওয়েবসাইটটি নতুন ট্যাবে খুলুন`);
 
         const chrome = document.createElement('div');
         chrome.className = 'proj__chrome';
@@ -68,54 +130,24 @@
         const category = document.createElement('span');
         category.className = 'proj__cat';
         category.textContent = 'ওয়েবসাইট প্রজেক্ট';
-        const rankBadge = document.createElement('span');
-        rankBadge.className = `proj__num rank-${project.rank}`;
-        rankBadge.textContent = rank.label;
-        top.append(category, rankBadge);
+        top.append(category);
 
         const title = document.createElement('h3');
         title.textContent = project.name;
         const description = document.createElement('p');
         description.textContent = project.description;
-
-        const details = document.createElement('div');
-        details.className = 'proj__rank-details';
-        details.hidden = true;
-        const detailsTitle = document.createElement('h4');
-        detailsTitle.textContent = `${rank.label} প্যাকেজে যা থাকছে`;
-        const featureList = document.createElement('ul');
-        rank.features.forEach((feature) => {
-          const item = document.createElement('li');
-          item.textContent = feature;
-          featureList.append(item);
-        });
-        details.append(detailsTitle, featureList);
-
-        const demoLink = document.createElement('a');
-        demoLink.className = 'proj__link';
-        demoLink.href = project.url;
-        demoLink.target = '_blank';
-        demoLink.rel = 'noopener noreferrer';
-        demoLink.hidden = true;
-        demoLink.innerHTML = 'ডেমো ওয়েবসাইট ঘুরে দেখুন <span class="circ"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>';
-
-        body.append(top, title, description, details, demoLink);
+        const openText = document.createElement('span');
+        openText.className = 'proj__open';
+        openText.innerHTML = 'ওয়েবসাইট দেখুন <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+        body.append(top, title, description, openText);
         card.append(chrome, imageFrame, body);
 
-        const selectCard = () => {
-          const isSelected = card.classList.toggle('is-selected');
-          card.setAttribute('aria-expanded', String(isSelected));
-          details.hidden = !isSelected;
-          demoLink.hidden = !isSelected;
-        };
-        card.addEventListener('click', (event) => {
-          if (event.target.closest('a, button')) return;
-          selectCard();
-        });
+        const openProject = () => window.open(project.url, '_blank', 'noopener,noreferrer');
+        card.addEventListener('click', openProject);
         card.addEventListener('keydown', (event) => {
           if (event.target !== card || (event.key !== 'Enter' && event.key !== ' ')) return;
           event.preventDefault();
-          selectCard();
+          openProject();
         });
         io.observe(card);
         return card;
@@ -135,6 +167,9 @@
             if (!rank || !Array.isArray(rank.features)) {
               throw new Error(`Unknown project rank: ${project.rank}`);
             }
+            if (typeof rank.price !== 'string' || typeof rank.bestFor !== 'string') {
+              throw new Error(`Incomplete package details for rank: ${project.rank}`);
+            }
             const projectUrl = new URL(project.url);
             const thumbnailUrl = new URL(project.thumbnail);
             if (!['http:', 'https:'].includes(projectUrl.protocol) || !['http:', 'https:'].includes(thumbnailUrl.protocol)) {
@@ -143,6 +178,13 @@
             return createProjectCard(project, rank, index);
           });
           projectsList.replaceChildren(...cards);
+          if (rankCards) {
+            const rankOrder = ['pro', 'vip', 'ultra'];
+            const rankCardElements = rankOrder
+              .filter((key) => data.ranks[key])
+              .map((key, index) => createRankCard(key, data.ranks[key], index));
+            rankCards.replaceChildren(...rankCardElements);
+          }
           projectsStatus.hidden = true;
         })
         .catch((error) => {

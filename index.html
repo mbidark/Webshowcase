@@ -15,6 +15,13 @@
 </head>
 <body>
 
+  <svg class="svg-filters" aria-hidden="true" focusable="false">
+    <filter id="lg-filter" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
   <!-- Liquid background -->
   <div class="liquid-bg">
     <div class="blob b1"></div>
@@ -33,6 +40,8 @@
       <a href="#projects">প্রজেক্ট</a>
       <a href="#services">সার্ভিস</a>
       <a href="#pricing">মূল্য</a>
+      <a href="#process">কাজের ধাপ</a>
+      <a href="#faq">প্রশ্নোত্তর</a>
       <a href="#contact">যোগাযোগ</a>
     </nav>
     <a href="#contact" class="nav-cta">শুরু করুন <i class="fa-solid fa-arrow-right"></i></a>
@@ -46,12 +55,12 @@
           <div>
             <span class="hero__eyebrow"><span class="pulse"></span> WEB DESIGN STUDIO</span>
             <h1 class="hero__title">
-              একটি ওয়েবসাইট,
-              <span class="grad">যা আপনাকে আলাদা করে</span>
+              আপনার ব্যবসার জন্য
+              <span class="grad">সহজ, সুন্দর ওয়েবসাইট</span>
               <span class="accent-emoji">✦</span>
             </h1>
             <p class="hero__sub">
-              ব্যবসা, শিক্ষা প্রতিষ্ঠান, কোচিং সেন্টার কিংবা ব্যক্তিগত ব্র্যান্ড—আপনার প্রয়োজন অনুযায়ী তৈরি করি দ্রুত, আধুনিক ও মোবাইল-ফ্রেন্ডলি ওয়েবসাইট।
+              ব্যবসা, স্কুল, কোচিং বা ব্যক্তিগত ব্র্যান্ড—আপনার কাজের ধরন বুঝে মোবাইল-ফ্রেন্ডলি ওয়েবসাইট তৈরি করি। কী লাগবে ও কত খরচ, আগে কথা বলে পরিষ্কার করে নিন।
             </p>
             <div class="hero__actions">
               <a href="#projects" class="btn-grad">আমাদের কাজ দেখুন <i class="fa-solid fa-arrow-right"></i></a>
@@ -65,7 +74,7 @@
           </div>
 
           <div class="hero__card">
-            <span class="label">Starting from</span>
+            <span class="label">প্রারম্ভিক মূল্য</span>
             <div class="big">৳ 4,999 <small>থেকে</small></div>
             <p>বেসিক ব্যবসায়িক বা পরিচিতিমূলক ওয়েবসাইটের প্রাথমিক মূল্য। ফিচার ও কাজের পরিমাণ অনুযায়ী চূড়ান্ত মূল্য ঠিক হবে।</p>
             <div class="chips">
@@ -84,9 +93,9 @@
         <div class="sec-head reveal">
           <div>
             <span class="sec-head__label">Selected Work</span>
-            <h2>আমাদের কিছু কাজ</h2>
+            <h2>ডেমো ওয়েবসাইট দেখুন</h2>
           </div>
-          <p>কিছু ডেমো প্রজেক্ট দেখে নিন। আপনার প্রতিষ্ঠানের জন্যও এমন ওয়েবসাইট তৈরি করা যাবে।</p>
+          <p>এগুলো কাজের ধরন বোঝানোর জন্য তৈরি ডেমো—কার্ডে চাপ দিলে লাইভ সাইট খুলবে। আপনার প্রতিষ্ঠানের জন্য আলাদা করে ডিজাইন করা হবে।</p>
         </div>
 
         <p class="projects__status" id="projectsStatus" role="status">প্রজেক্ট লোড হচ্ছে...</p>
@@ -124,7 +133,7 @@
           <article class="serv reveal d1">
             <div class="serv__ico"><i class="fa-brands fa-whatsapp"></i></div>
             <h3>যোগাযোগের ব্যবস্থা</h3>
-            <p>WhatsApp, ফোন, ইমেইল ও প্রয়োজনীয় যোগাযোগ লিংক।</p>
+            <p>আপনার গ্রাহকের জন্য WhatsApp বা প্রয়োজনীয় যোগাযোগের লিংক যোগ করা যাবে।</p>
           </article>
           <article class="serv reveal d2">
             <div class="serv__ico"><i class="fa-solid fa-magnifying-glass"></i></div>
@@ -140,49 +149,85 @@
       </div>
     </section>
 
+    <!-- ===== PROCESS ===== -->
+    <section class="section" id="process">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="sec-head__label">How It Works</span>
+            <h2>কাজ শুরু থেকে শেষ</h2>
+          </div>
+          <p>কাজের আগে কাজের পরিধি, খরচ ও সময় নিয়ে কথা হবে—যাতে শুরুতেই দুপক্ষের ধারণা পরিষ্কার থাকে।</p>
+        </div>
+        <div class="workflow">
+          <article class="workflow__step reveal d1">
+            <span class="workflow__number">01</span>
+            <div class="workflow__icon"><i class="fa-regular fa-comments"></i></div>
+            <h3>আপনার প্রয়োজন বলুন</h3>
+            <p>ওয়েবসাইটের ধরন, দরকারি পেজ ও ফিচার নিয়ে WhatsApp-এ আলোচনা করুন।</p>
+          </article>
+          <article class="workflow__step reveal d2">
+            <span class="workflow__number">02</span>
+            <div class="workflow__icon"><i class="fa-solid fa-list-check"></i></div>
+            <h3>পরিকল্পনা ও মূল্য ঠিক করি</h3>
+            <p>কাজের তালিকা, আনুমানিক সময় ও মোট খরচ নিশ্চিত করে তারপর কাজ শুরু হবে।</p>
+          </article>
+          <article class="workflow__step reveal d3">
+            <span class="workflow__number">03</span>
+            <div class="workflow__icon"><i class="fa-solid fa-rocket"></i></div>
+            <h3>দেখুন, মতামত দিন, চালু করুন</h3>
+            <p>তৈরি সাইট দেখে মতামত দিন। সম্মত কাজ শেষ হলে সাইট প্রকাশের ব্যবস্থা হবে।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== PRICING ===== -->
     <section class="section" id="pricing">
       <div class="wrap">
         <div class="sec-head reveal">
           <div>
-            <span class="sec-head__label">Simple Pricing</span>
-            <h2>শুরু মাত্র ৪,৯৯৯ টাকা থেকে</h2>
+            <span class="sec-head__label">Flexible Packages</span>
+            <h2>আপনার প্রয়োজন অনুযায়ী প্যাকেজ</h2>
           </div>
-          <p>একটি নির্দিষ্ট প্যাকেজে সব ওয়েবসাইট সীমাবদ্ধ নয়। আপনার প্রয়োজন বুঝে মূল্য নির্ধারণ করা হবে।</p>
+          <p>কাজের পরিমাণ ও ফিচার অনুযায়ী দাম কম-বেশি হতে পারে। বিস্তারিত আলোচনা করে সঠিক অফার দেওয়া হবে।</p>
         </div>
+        <div class="rank-cards" id="rankCards" aria-label="ওয়েবসাইট প্যাকেজসমূহ"></div>
+        <p class="pricing-note"><i class="fa-solid fa-sliders"></i> পেজ, ফিচার, ডোমেইন ও কাস্টম ডিমান্ড অনুযায়ী মূল্য সামান্য কম-বেশি হতে পারে।</p>
+      </div>
+    </section>
 
-        <div class="pricing">
-          <div class="price-big reveal" data-dir="scale">
-            <span class="price-big__tag">Starting Price</span>
-            <div class="price-big__amount">৳ 4,999 <small>থেকে শুরু</small></div>
-            <p>বেসিক ব্যবসায়িক বা পরিচিতিমূলক ওয়েবসাইটের প্রাথমিক মূল্য। পেজ, ফিচার ও কাজের পরিমাণ অনুযায়ী চূড়ান্ত মূল্য ঠিক হবে।</p>
-            <a class="btn-grad" href="https://wa.me/8801317460865?text=আসসালামু%20আলাইকুম%2C%20আমি%20একটি%20ওয়েবসাইট%20তৈরি%20করাতে%20চাই।" target="_blank" rel="noopener">
-              আপনার প্রজেক্ট নিয়ে কথা বলুন <i class="fa-solid fa-arrow-right"></i>
-            </a>
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="sec-head__label">Quick Answers</span>
+            <h2>সাধারণ কিছু প্রশ্ন</h2>
           </div>
-
-          <div class="price-info reveal" data-dir="right">
-            <h3>প্রজেক্ট অনুযায়ী যা নির্ধারণ হবে</h3>
-            <div class="factor">
-              <span class="factor__ico"><i class="fa-solid fa-check"></i></span>
-              <span>কতটি পেজ ও কী ধরনের ডিজাইন প্রয়োজন</span>
-            </div>
-            <div class="factor">
-              <span class="factor__ico"><i class="fa-solid fa-check"></i></span>
-              <span>অ্যাডমিন প্যানেল, ফর্ম বা ড্যাশবোর্ড লাগবে কি না</span>
-            </div>
-            <div class="factor">
-              <span class="factor__ico"><i class="fa-solid fa-check"></i></span>
-              <span>গ্যালারি, নোটিশ, রেজাল্ট বা অন্যান্য বিশেষ ফিচার</span>
-            </div>
-            <div class="factor">
-              <span class="factor__ico"><i class="fa-solid fa-check"></i></span>
-              <span>ডোমেইন, হোস্টিং ও অতিরিক্ত সার্ভিসের প্রয়োজন</span>
-            </div>
-            <div class="fine-note">
-              উপরের সাধারণ সার্ভিসগুলোর বাইরে আপনার প্রয়োজনীয় যেকোনো ফিচার নিয়ে আলোচনা করা যাবে। বিস্তারিত কথা বলার পর কাজ ও মূল্য চূড়ান্ত হবে।
-            </div>
-          </div>
+          <p>আপনার প্রশ্নের উত্তর এখানে না থাকলে সরাসরি WhatsApp-এ জিজ্ঞেস করুন।</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>ওয়েবসাইট বানাতে মোট খরচ কত হবে?</summary>
+            <p>প্যাকেজে দেখানো দাম প্রাথমিক। পেজ, ফিচার ও কাস্টম চাহিদা বুঝে কাজ শুরুর আগে চূড়ান্ত খরচ জানানো হবে।</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>ডোমেইন ও হোস্টিং কি দামের মধ্যে আছে?</summary>
+            <p>ডোমেইন ও হোস্টিংয়ের প্রয়োজন এবং খরচ প্রজেক্টভেদে আলাদা হতে পারে। প্রস্তাব দেওয়ার সময় কোনটি অন্তর্ভুক্ত, তা পরিষ্কার করে জানানো হবে।</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>ওয়েবসাইট তৈরি করতে কত দিন লাগবে?</summary>
+            <p>পেজ, ফিচার ও কনটেন্টের পরিমাণ অনুযায়ী সময় বদলায়। আপনার কাজের পরিধি বুঝে শুরু করার আগেই সম্ভাব্য সময় জানানো হবে।</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>কাজ শুরু করতে আমার কাছ থেকে কী লাগবে?</summary>
+            <p>প্রতিষ্ঠানের পরিচিতি, যোগাযোগের তথ্য, লোগো থাকলে সেটি, এবং ওয়েবসাইটে দিতে চান এমন লেখা বা ছবি। কী কী দরকার, আলোচনা করে তালিকা দেওয়া হবে।</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>ওয়েবসাইট চালু হওয়ার পরে সহায়তা পাব?</summary>
+            <p>ওয়েবসাইট দেওয়ার পর সহায়তা ও ভবিষ্যৎ পরিবর্তনের পরিধি কাজ শুরুর আগে আলোচনা করে ঠিক করা হবে।</p>
+          </details>
         </div>
       </div>
     </section>
@@ -201,6 +246,7 @@
               <i class="fa-brands fa-whatsapp"></i> WhatsApp-এ যোগাযোগ
             </a>
           </div>
+          <a class="contact-number" href="tel:+8801317460865"><i class="fa-solid fa-phone"></i> +880 1317-460865</a>
         </div>
       </div>
     </section>
