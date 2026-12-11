@@ -12,7 +12,8 @@
       function scrollTick() {
         const y = window.scrollY;
         const total = document.documentElement.scrollHeight - window.innerHeight;
-        railFill.style.width = (total > 0 ? (y / total) * 100 : 0) + '%';
+        const progress = total > 0 ? Math.max(0, Math.min(y / total, 1)) : 0;
+        railFill.style.transform = `scaleX(${progress})`;
         floatingNav.classList.toggle('scrolled', y > 40);
         ticking = false;
       }
@@ -22,18 +23,33 @@
       scrollTick();
 
       /* ===== GLASS POINTER GLOW ===== */
-      document.addEventListener('pointermove', (event) => {
-        document.querySelectorAll('.proj, .rank-card').forEach((card) => {
-          const rect = card.getBoundingClientRect();
-          if (
-            event.clientX >= rect.left && event.clientX <= rect.right &&
-            event.clientY >= rect.top && event.clientY <= rect.bottom
-          ) {
-            card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-            card.style.setProperty('--my', `${event.clientY - rect.top}px`);
-          }
-        });
-      }, { passive: true });
+      let pointerFrame = 0;
+      let pointerTarget = null;
+      let pointerX = 0;
+      let pointerY = 0;
+
+      function updatePointerGlow() {
+        pointerFrame = 0;
+        if (!(pointerTarget instanceof Element)) return;
+        const card = pointerTarget.closest('.proj, .rank-card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${pointerX - rect.left}px`);
+        card.style.setProperty('--my', `${pointerY - rect.top}px`);
+      }
+
+      function schedulePointerGlow(event) {
+        pointerTarget = event.target;
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        if (!pointerFrame) pointerFrame = requestAnimationFrame(updatePointerGlow);
+      }
+
+      const projectsList = document.getElementById('projectsList');
+      const projectsStatus = document.getElementById('projectsStatus');
+      const rankCards = document.getElementById('rankCards');
+      projectsList.addEventListener('pointermove', schedulePointerGlow, { passive: true });
+      rankCards.addEventListener('pointermove', schedulePointerGlow, { passive: true });
 
       /* ===== REVEAL ON SCROLL ===== */
       const io = new IntersectionObserver((entries) => {
@@ -47,10 +63,6 @@
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
       /* ===== PROJECTS FROM JSON ===== */
-      const projectsList = document.getElementById('projectsList');
-      const projectsStatus = document.getElementById('projectsStatus');
-      const rankCards = document.getElementById('rankCards');
-
       function createRankCard(rankKey, rank, index) {
         const card = document.createElement('article');
         card.className = `rank-card rank-card--${rankKey} reveal`;
@@ -82,7 +94,11 @@
         list.className = 'rank-card__features';
         rank.features.forEach((feature) => {
           const item = document.createElement('li');
-          item.innerHTML = `<i class="fa-solid fa-check"></i><span>${feature}</span>`;
+          const icon = document.createElement('i');
+          icon.className = 'fa-solid fa-check';
+          const text = document.createElement('span');
+          text.textContent = feature;
+          item.append(icon, text);
           list.append(item);
         });
 
@@ -99,7 +115,7 @@
         return card;
       }
 
-      function createProjectCard(project, rank, index) {
+      function createProjectCard(project, index) {
         const card = document.createElement('article');
         card.className = 'proj reveal';
         card.dataset.dir = index % 2 === 0 ? 'left' : 'right';
@@ -175,7 +191,7 @@
             if (!['http:', 'https:'].includes(projectUrl.protocol) || !['http:', 'https:'].includes(thumbnailUrl.protocol)) {
               throw new Error(`Invalid URL in project: ${project.name}`);
             }
-            return createProjectCard(project, rank, index);
+            return createProjectCard(project, index);
           });
           projectsList.replaceChildren(...cards);
           if (rankCards) {
